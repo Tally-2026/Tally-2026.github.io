@@ -103,6 +103,18 @@ SLUG="$(printf '%s' "$REMOTE_URL" | sed -E 's#(git@github.com:|https://github.co
 OWNER="$(printf '%s' "${SLUG%%/*}" | tr '[:upper:]' '[:lower:]')"
 [ -n "$SLUG" ] || fail "could not read owner/repo from origin ($REMOTE_URL)"
 
+# A repository named exactly <owner>.github.io is the account's user site and
+# is served from the bare hostname; every other repository is a project site
+# served one path segment down. Getting this wrong prints a URL that 404s,
+# which is how you discover it: the publish succeeds and the link it hands you
+# does not work.
+REPO_NAME="$(printf '%s' "${SLUG#*/}" | tr '[:upper:]' '[:lower:]')"
+if [ "$REPO_NAME" = "${OWNER}.github.io" ]; then
+    SITE_URL="https://${OWNER}.github.io/"
+else
+    SITE_URL="https://${OWNER}.github.io/${SLUG#*/}/"
+fi
+
 : "${TAG:=data-$(date -u +%Y-%m-%d)}"
 
 # -- what will happen ----------------------------------------------------------
@@ -115,7 +127,7 @@ import json
 rc = json.load(open('$MANIFEST'))['row_counts']
 print(', '.join(f'{k} {v}' for k, v in rc.items() if v))")"
 say ""
-[ "$SKIP_PAGES" = 1 ]   || say "Pages    -> https://${OWNER}.github.io/${SLUG#*/}/  (branch $BRANCH, force-pushed)"
+[ "$SKIP_PAGES" = 1 ]   || say "Pages    -> $SITE_URL  (branch $BRANCH, force-pushed)"
 [ "$SKIP_RELEASE" = 1 ] || say "Release  -> tag $TAG, with the snapshot and manifest attached"
 say ""
 
