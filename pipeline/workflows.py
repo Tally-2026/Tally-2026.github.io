@@ -34,7 +34,7 @@ from pipeline.stages import extract_promises as extraction_stage
 from pipeline.stages import sync_documents as documents_stage
 from pipeline.stages.sync_finance import sync_finance
 
-SEED_URL_BASE = "https://github.com/Somnora/Tally/blob/main"
+SEED_URL_BASE = "https://github.com/Tally-2026/Tally-2026.github.io/blob/main"
 
 VOTE_BATCH_SIZE = 25  # roll calls per durable step (~30s of fetching each)
 

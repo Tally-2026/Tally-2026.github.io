@@ -479,7 +479,7 @@ whether or not reading it produced a single publishable promise.
 
 If something here is wrong, we want to fix it and say that we fixed it.
 
-Open an issue at github.com/Somnora/Tally with the candidate, the item, and
+Open an issue at github.com/Tally-2026/Tally-2026.github.io with the candidate, the item, and
 what you believe is incorrect. Quotes and votes carry deep links to the
 official record, so the fastest correction usually cites that record
 directly.
